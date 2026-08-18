@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!assets|api|_next).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

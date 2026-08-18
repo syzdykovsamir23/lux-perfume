@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #F7F6F4;
+  --color-ink: #121212;
+  --color-ink-muted: #6E6E6E;
+  --color-line: #E8E6E2;
+  --color-inverse-bg: #121212;
+  --color-inverse-text: #FFFFFF;
+
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Base ────────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+::selection {
+  background-color: var(--color-ink);
+  color: var(--color-inverse-text);
+}
+
+/* ── Typography utilities ───────────────────────────── */
+
+.heading-display {
+  font-family: var(--font-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+.heading-editorial {
+  font-family: var(--font-serif);
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+.body-refined {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+}
+
+.caption {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* ── Divider ────────────────────────────────────────── */
+
+.divider {
+  border: none;
+  height: 1px;
+  background-color: var(--color-line);
+}
+
+/* ── Scroll-reveal ──────────────────────────────────── */
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ── Scroll offset for fixed navigation ─────────────── */
+
+section[id] {
+  scroll-margin-top: 100px;
+}
+
+@media (min-width: 768px) {
+  section[id] {
+    scroll-margin-top: 120px;
+  }
+}
+
+/* ── Prevent horizontal scroll ─────────────────────── */
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* ── Reduced motion ─────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-visible {
+    transition: none;
+  }
+}
+
+/* ── Scrollbar (thin, subtle) ───────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-muted);
+}
